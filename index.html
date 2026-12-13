@@ -1,109 +1,274 @@
 <!DOCTYPE html>
-<html>
-<!-- Google CDNからjQuryを読み込む -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
-<!-- ダウンロードしたlazyload.jsの読み込み -->
-<script src="js/jquery.lazyload.min.js"></script>
-<head prefix=”og:https://ogp.me/ns#”>
-<title>無常工業 | Impermanent Industries Co.,Ltd.</title>
-<meta content="コスプレイヤーのWebサイトです。コスプレ写真ギャラリー、自作衣装のポートフォリオ、イベント参加情報などを更新していきます。" name="description">
-<meta charset="utf-8">
-<meta property="og:title" content="無常工業 | Impermanent Industries Co.,Ltd.">
-<meta property="og:description" content="コスプレイヤーのWebサイトです。コスプレ写真ギャラリー、自作衣装のポートフォリオ、イベント参加情報などを更新していきます。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://tsunenaram.github.io/">
-<meta property="og:image" content="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi3.jpg?raw=true">
-<meta property="og:site_name" content="無常工業 | Impermanent Industries Co.,Ltd.">
-<meta property="og:locale" content="ja_JP">
-<meta name="keywords" content="コスプレ,コスプレイヤー,自作コスプレ">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@tsunecos">
-  
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<!--==============レイアウトを制御する独自のCSSを読み込み===============-->
-<link rel="stylesheet" type="text/css" href="stylesheet.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/css/lightbox.min.css" />
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.2.15/jquery.bxslider.min.css">
+<html lang="ja">
+<head prefix="og: https://ogp.me/ns#">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>無常工業 | Impermanent Industries Co.,Ltd.</title>
+  <meta
+    name="description"
+    content="コスプレイヤーのWebサイトです。コスプレ写真ギャラリー、自作衣装のポートフォリオ、イベント参加情報などを更新していきます。"
+  >
+  <meta name="keywords" content="コスプレ, コスプレイヤー, 自作コスプレ">
+
+  <!-- OGP -->
+  <meta property="og:title" content="無常工業 | Impermanent Industries Co.,Ltd.">
+  <meta
+    property="og:description"
+    content="コスプレイヤーのWebサイトです。コスプレ写真ギャラリー、自作衣装のポートフォリオ、イベント参加情報などを更新していきます。"
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tsunenaram.github.io/">
+  <meta
+    property="og:image"
+    content="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi3.jpg?raw=true"
+  >
+  <meta property="og:site_name" content="無常工業 | Impermanent Industries Co.,Ltd.">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- X (Twitter) card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tsunecos">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="stylesheet.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/css/lightbox.min.css"
+  >
 </head>
-<!--==============ローディング===============-->
 
-<!--==============ヘッダー===============-->
-<header id="header">
-    <a href="https://tsunenaram.github.io"><img src=https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/logo.png?raw=true alt="">
-  </a>
-</header>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <a href="https://tsunenaram.github.io/" aria-label="トップページへ">
+      <img
+        src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/logo.png?raw=true"
+        alt="無常工業"
+      >
+    </a>
+  </header>
 
-<!--==============ニュースティッカー===============-->
-<ul class="slider">
-</ul>
+  <!-- Navigation -->
+  <button
+    class="openbtn"
+    type="button"
+    aria-label="メニューを開く"
+    aria-expanded="false"
+    aria-controls="global-navigation"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 
-<!--==============ボタンとナビゲーション===============-->
-<div class="openbtn"><span></span><span></span><span></span></div>
-<nav class="g-nav">
-<div class="g-nav-list"><!--ナビの数が増えた場合縦スクロールするためのdiv※不要なら削除-->
-<ul>
-<li><a href="https://tsunenaram.github.io">Top</a></li>
-<li><a href="https://tsunenaram.github.io/about">About</a></li>
-<li><a href="https://tsunenaram.github.io/news">News</a></li>
-<li><a href="https://twitter.com/tsunecos">Twitter</a></li> 
-<li><a href="https://tsunenaram.github.io/twitterqr">Twitter QR</a></li>
-<li><a href="https://claps.pro/tsunecos">Claps!</a></li>
-<li><a href="https://www.nicovideo.jp/user/98049339">niconico</a></li>
-<li><a href="https://github.com/tsunenaram">Github</a></li> 
-</ul>
-</div>
-</nav>
-<div class="circle-bg"></div>
+  <nav class="g-nav" id="global-navigation" aria-label="メインナビゲーション">
+    <div class="g-nav-list">
+      <ul>
+        <li><a href="https://tsunenaram.github.io/">Top</a></li>
+        <li><a href="https://tsunenaram.github.io/about">About</a></li>
+        <li><a href="https://tsunenaram.github.io/news">News</a></li>
+        <li><a href="https://twitter.com/tsunecos">Twitter</a></li>
+        <li><a href="https://tsunenaram.github.io/twitterqr">Twitter QR</a></li>
+        <li><a href="https://claps.pro/tsunecos">Claps!</a></li>
+        <li><a href="https://www.nicovideo.jp/user/98049339">niconico</a></li>
+        <li><a href="https://github.com/tsunenaram">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
 
-<!--==============ギャラリー===============-->
-  <ul class="gallery">
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi3.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi3.jpg?raw=true" data-lightbox="gallery1" data-title="アイドルマスターシンデレラガールズ 久川凪 凪めく日々のおとぎ話 2025.1.14"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi2.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi2.jpg?raw=true" data-lightbox="gallery1" data-title="アイドルマスターシンデレラガールズ 久川凪 凪めく日々のおとぎ話 2025.1.14"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi5.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi5.jpg?raw=true" data-lightbox="gallery1" data-title="アイドルマスターシンデレラガールズ 久川凪 凪めく日々のおとぎ話 2025.1.14"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/00.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/00.jpg?raw=true" data-lightbox="gallery1" data-title="ポケットモンスタースカーレット ペパー 2024.11.23 Photo by @mi_ko9"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/pp1.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/pp1.jpg?raw=true" data-lightbox="gallery1" data-title="ポケットモンスタースカーレット ペパー 2024.11.23 Photo by @higetamayuo"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi4.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/00.jpg?raw=true"  data-lightbox="gallery1" data-title="アイドルマスターシンデレラガールズ 久川凪"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/pp2.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/pp2.jpg?raw=true" data-lightbox="gallery1" data-title="ポケットモンスタースカーレット ペパー 2024.11.23 Photo by @higetamayuo"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi1.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi1.jpg?raw=true" data-lightbox="gallery1" data-title="アイドルマスターシンデレラガールズ 久川凪 凪めく日々のおとぎ話 2025.1.14"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/01.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/01.jpg?raw=true" data-lightbox="gallery1" data-title="斉木楠雄のΨ難 斉木楠雄 2022.11.27 Photo by @Odazee_Phot"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/02.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/02.jpg?raw=true" data-lightbox="gallery1" data-title="交響詩篇エウレカセブン アネモネ 2022.12.10 Photo by @higetamayuo"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/03.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/03.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/04.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/04.jpg?raw=true" data-lightbox="gallery1" data-title=""></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/05.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/05.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/06.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/06.jpg?raw=true" data-lightbox="gallery1" data-title="斉木楠雄のΨ難 斉木楠雄 2022.11.27 Photo by @Odazee_Phot"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/08.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/08.jpg?raw=true" data-lightbox="gallery1" data-title="攻殻機動隊 草薙素子 2022.10.16 Photo by @higetamayuo"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/09.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/09.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/10.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/10.jpg?raw=true" data-lightbox="gallery1" data-title="攻殻機動隊 草薙素子 2022.10.16 Photo by @higetamayuo"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/11.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/11.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot""></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/14.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/14.jpg?raw=true" data-lightbox="gallery1" data-title="攻殻機動隊 草薙素子 2022.10.16 Photo by @higetamayuo"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/16.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/16.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot"></a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/17.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/17.jpg?raw=true" data-lightbox="gallery1" data-title="攻殻機動隊 草薙素子 2022.10.16 Photo by @higetamayuo"><a></li>
-    <li><img class="lazy" src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/18.jpg?raw=true" data-original="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/18.jpg?raw=true" data-lightbox="gallery1" data-title="とある魔術の禁書目録 一方通行"></a></li>
-    </ul>
+  <div class="circle-bg" aria-hidden="true"></div>
 
-<!--==============フッター===============-->
-<footer class="footer">
-  <hr />
-  <a class="twitter-timeline" href="https://twitter.com/tsunecos?ref_src=twsrc%5Etfw">Tweets by tsunecos</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> 
-  <a href="https://twitter.com/tsunecos?ref_src=twsrc%5Etfw" class="twitter-follow-button" data-show-count="false">Follow @tsunecos</a><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-</footer>
-<div class="scroll-top">
-  <a href="#">▲ Scroll to Top ▲</a>
-</div>
-<footer class="footer">
-<div class="md-flex md-justify-between">
-    <p class="copyright">© 2023 <a href="https://tsunenaram.github.io">Impermanent Industries Co.,Ltd.</a> All Rights Reserved.
-    </p>
+  <!-- Photo gallery -->
+  <main>
+    <section aria-label="コスプレ写真ギャラリー">
+      <ul class="gallery">
+        <li>
+          <a
+            href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi3.jpg?raw=true"
+            data-lightbox="gallery1"
+            data-title="アイドルマスターシンデレラガールズ 久川凪 凪めく日々のおとぎ話 2025.1.14"
+          >
+            <img
+              src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi3.jpg?raw=true"
+              alt="アイドルマスターシンデレラガールズ 久川凪"
+              loading="lazy"
+              decoding="async"
+            >
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi2.jpg?raw=true"
+            data-lightbox="gallery1"
+            data-title="アイドルマスターシンデレラガールズ 久川凪 凪めく日々のおとぎ話 2025.1.14"
+          >
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi2.jpg?raw=true" alt="アイドルマスターシンデレラガールズ 久川凪" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi5.jpg?raw=true" data-lightbox="gallery1" data-title="アイドルマスターシンデレラガールズ 久川凪 凪めく日々のおとぎ話 2025.1.14">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi5.jpg?raw=true" alt="アイドルマスターシンデレラガールズ 久川凪" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/00.jpg?raw=true" data-lightbox="gallery1" data-title="ポケットモンスタースカーレット ペパー 2024.11.23 Photo by @mi_ko9">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/00.jpg?raw=true" alt="ポケットモンスタースカーレット ペパー" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/pp1.jpg?raw=true" data-lightbox="gallery1" data-title="ポケットモンスタースカーレット ペパー 2024.11.23 Photo by @higetamayuo">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/pp1.jpg?raw=true" alt="ポケットモンスタースカーレット ペパー" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi4.jpg?raw=true" data-lightbox="gallery1" data-title="アイドルマスターシンデレラガールズ 久川凪">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi4.jpg?raw=true" alt="アイドルマスターシンデレラガールズ 久川凪" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/pp2.jpg?raw=true" data-lightbox="gallery1" data-title="ポケットモンスタースカーレット ペパー 2024.11.23 Photo by @higetamayuo">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/pp2.jpg?raw=true" alt="ポケットモンスタースカーレット ペパー" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi1.jpg?raw=true" data-lightbox="gallery1" data-title="アイドルマスターシンデレラガールズ 久川凪 凪めく日々のおとぎ話 2025.1.14">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/nagi1.jpg?raw=true" alt="アイドルマスターシンデレラガールズ 久川凪" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/01.jpg?raw=true" data-lightbox="gallery1" data-title="斉木楠雄のΨ難 斉木楠雄 2022.11.27 Photo by @Odazee_Phot">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/01.jpg?raw=true" alt="斉木楠雄のΨ難 斉木楠雄" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/02.jpg?raw=true" data-lightbox="gallery1" data-title="交響詩篇エウレカセブン アネモネ 2022.12.10 Photo by @higetamayuo">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/02.jpg?raw=true" alt="交響詩篇エウレカセブン アネモネ" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/03.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/03.jpg?raw=true" alt="アークナイツ ソーンズ" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/04.jpg?raw=true" data-lightbox="gallery1">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/04.jpg?raw=true" alt="コスプレ写真" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/05.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/05.jpg?raw=true" alt="アークナイツ ソーンズ" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/06.jpg?raw=true" data-lightbox="gallery1" data-title="斉木楠雄のΨ難 斉木楠雄 2022.11.27 Photo by @Odazee_Phot">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/06.jpg?raw=true" alt="斉木楠雄のΨ難 斉木楠雄" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/08.jpg?raw=true" data-lightbox="gallery1" data-title="攻殻機動隊 草薙素子 2022.10.16 Photo by @higetamayuo">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/08.jpg?raw=true" alt="攻殻機動隊 草薙素子" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/09.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/09.jpg?raw=true" alt="アークナイツ ソーンズ" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/10.jpg?raw=true" data-lightbox="gallery1" data-title="攻殻機動隊 草薙素子 2022.10.16 Photo by @higetamayuo">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/10.jpg?raw=true" alt="攻殻機動隊 草薙素子" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/11.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/11.jpg?raw=true" alt="アークナイツ ソーンズ" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/14.jpg?raw=true" data-lightbox="gallery1" data-title="攻殻機動隊 草薙素子 2022.10.16 Photo by @higetamayuo">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/14.jpg?raw=true" alt="攻殻機動隊 草薙素子" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/16.jpg?raw=true" data-lightbox="gallery1" data-title="アークナイツ ソーンズ 2023.03.22 Photo by @Odazee_Phot">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/16.jpg?raw=true" alt="アークナイツ ソーンズ" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/17.jpg?raw=true" data-lightbox="gallery1" data-title="攻殻機動隊 草薙素子 2022.10.16 Photo by @higetamayuo">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/17.jpg?raw=true" alt="攻殻機動隊 草薙素子" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/18.jpg?raw=true" data-lightbox="gallery1" data-title="とある魔術の禁書目録 一方通行">
+            <img src="https://github.com/tsunenaram/tsunenaram.github.io/blob/main/img/18.jpg?raw=true" alt="とある魔術の禁書目録 一方通行" loading="lazy" decoding="async">
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer: social media -->
+  <footer class="footer">
+    <hr>
+    <a
+      class="twitter-timeline"
+      href="https://twitter.com/tsunecos?ref_src=twsrc%5Etfw"
+    >
+      Tweets by tsunecos
+    </a>
+    <a
+      class="twitter-follow-button"
+      href="https://twitter.com/tsunecos?ref_src=twsrc%5Etfw"
+      data-show-count="false"
+    >
+      Follow @tsunecos
+    </a>
+  </footer>
+
+  <!-- Scroll to top -->
+  <div class="scroll-top">
+    <a href="#header">▲ Scroll to Top ▲</a>
   </div>
-</footer>
 
-<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/js/lightbox.min.js"></script>
-<!--自作のJS-->
+  <!-- Copyright -->
+  <footer class="footer">
+    <div class="md-flex md-justify-between">
+      <p class="copyright">
+        © 2023
+        <a href="https://tsunenaram.github.io/">
+          Impermanent Industries Co.,Ltd.
+        </a>
+        All Rights Reserved.
+      </p>
+    </div>
+  </footer>
 
-<script src="navigation.js"></script>
-<script src="lightbox.js"></script>
-<script src="scrolltop.js"></script>
-<script src="loading.js"></script>
+  <!-- JavaScript: defer keeps execution order and waits until HTML parsing is complete. -->
+  <script
+    src="https://code.jquery.com/jquery-3.4.1.min.js"
+    integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+    crossorigin="anonymous"
+    defer
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/js/lightbox.min.js"
+    defer
+  ></script>
+
+  <!-- Site scripts -->
+  <script src="navigation.js" defer></script>
+  <script src="lightbox.js" defer></script>
+  <script src="scrolltop.js" defer></script>
+  <script src="loading.js" defer></script>
+
+  <!-- X widgets: load once for both timeline and follow button. -->
+  <script
+    async
+    src="https://platform.twitter.com/widgets.js"
+    charset="utf-8"
+  ></script>
 </body>
 </html>
