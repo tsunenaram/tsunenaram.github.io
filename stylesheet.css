@@ -1,84 +1,123 @@
 @charset "utf-8";
 @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru&display=swap');
 
-/*========= レイアウトのためのCSS ===============*/
+/* =========================================
+   基本設定
+========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   font-family: 'Kiwi Maru', sans-serif;
   text-align: center;
   background-color: lightseagreen;
 }
 
-ul{
-  margin:0;
+body {
+  margin: 0;
+  color: #173d3b;
+}
+
+ul {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-a{
+a {
   color: #333;
 }
 
 a:hover,
-a:active{
+a:active {
   text-decoration: none;
 }
 
-h1{
-  text-align: center;
-  font-size:6vw;
+img {
+  display: block;
+  width: 80%;
+  height: auto;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+p {
+  margin: 0 10px 10px;
+  overflow-wrap: break-word;
+}
+
+/* =========================================
+   見出し・ページ紹介
+========================================= */
+h1 {
+  margin: 12px 10px;
   color: palegoldenrod;
-  margin:4px 0;
+  font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-p{
-  margin:0 10px 10px 10px;
-  word-wrap : break-word;
+.gallery-intro {
+  margin: 8px 0 12px;
+  padding: 0 10px;
 }
 
-img{
-  width:80%;
-  height:auto;
-  align-items: center;
- }
-qr img{
- width; 80%
- padding; 15px;
+.gallery-intro p {
+  margin: 4px 10px 12px;
+  color: #173d3b;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-header img{
+/* =========================================
+   ヘッダーのロゴ
+========================================= */
+header img {
   width: 20%;
   height: auto;
-  align-items: center;
 }
 
 @media only screen and (max-width: 900px) {
-  header img{
-  width: 50%;
-  padding; 15px;
-  } 
+  header img {
+    width: 50%;
+  }
 }
 
 @media only screen and (max-width: 768px) {
-  header img{
-  width: 80%;
-  padding; 15px;
-  } 
+  header img {
+    width: 80%;
+  }
+
+  h1 {
+    font-size: clamp(22px, 5vw, 32px);
+  }
 }
 
+/* QRコード画像 */
+.qr img {
+  width: 80%;
+  padding: 15px;
+}
 
-/* Loading背景画面設定　*/
+/* =========================================
+   ローディング画面
+========================================= */
 #splash {
-/*fixedで全面に固定*/
   position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  z-index: 999;
-  background:palegoldenrod;
-  text-align:center;
+  background: palegoldenrod;
   color: palegoldenrod;
+  text-align: center;
 }
 
-/* Loading画像中央配置　*/
 #splash_logo {
   position: absolute;
   top: 50%;
@@ -86,323 +125,314 @@ header img{
   transform: translate(-50%, -50%);
 }
 
-/* Loading アイコンの大きさ設定　*/
 #splash_logo img {
-  width:260px;
+  width: 260px;
+  max-width: 80vw;
 }
 
-/* fadeUpをするアイコンの動き */
-.fadeUp{
-animation-name: fadeUpAnime;
-animation-duration:0.5s;
-animation-fill-mode:forwards;
-opacity: 0;
+.fadeUp {
+  animation: fadeUpAnime 0.5s forwards;
+  opacity: 0;
 }
 
-@keyframes fadeUpAnime{
+@keyframes fadeUpAnime {
   from {
     opacity: 0;
-  transform: translateY(100px);
+    transform: translateY(100px);
   }
 
   to {
     opacity: 1;
-  transform: translateY(0);
+    transform: translateY(0);
   }
 }
 
-/*==================================================
-ニュースティッカーのためのcss
-===================================*/
-/*ニュース1行の周りの余白*/
-.slider a{
-    display: block;
-    background:palegoldenrod;
-    padding:5px;
-    text-align: left;
-    border-radius: 10px;
+/* =========================================
+   ニュースティッカー
+========================================= */
+.slider a {
+  display: block;
+  padding: 5px;
+  border-radius: 10px;
+  background: palegoldenrod;
+  text-align: left;
 }
 
-/*日付*/
 .slider span {
-    display:inline-block;
-    font-size:0.8rem;
-    margin-right:10px;
-    color:#777;
-    text-align: left;
+  display: inline-block;
+  margin-right: 10px;
+  color: #777;
+  font-size: 0.8rem;
+  text-align: left;
 }
 
-/*768px以下の見た目　※1行のままにしたい場合は不要*/
-@media screen and (max-width:768px) {
-    .slider {
-        padding:15px;
-        background:palegoldenrod;
-	margin: 15px;
-    }
+@media screen and (max-width: 768px) {
+  .slider {
+    margin: 15px;
+    padding: 15px;
+    background: palegoldenrod;
+  }
 
-    .slider li {
-        border-bottom:1px dashed #ccc;
-    }
+  .slider li {
+    border-bottom: 1px dashed #ccc;
+  }
 
-    .slider li:last-child {
-        border-bottom:none;
-    }
-    .slider span {
-        display:block;
-        padding-bottom:5px;
-    }
+  .slider li:last-child {
+    border-bottom: none;
+  }
+
+  .slider span {
+    display: block;
+    padding-bottom: 5px;
+  }
 }
 
-/*==================================================
-ギャラリーのためのcss
-===================================*/
-.gallery{
-columns: 3;/*段組みの数*/
-padding:0 15px;/*ギャラリー左右に余白をつける*/
+/* =========================================
+   写真ギャラリー
+========================================= */
+.gallery {
+  columns: 3;
+  column-gap: 13px;
+  padding: 0 15px;
 }
 
 .gallery li {
-    margin-bottom: 20px;/*各画像下に余白をつける*/
+  margin-bottom: 20px;
+  break-inside: avoid;
 }
 
-/*ギャラリー内のイメージは横幅100%にする*/
-.gallery img{
-  width:100%;
-  height:auto;
-  vertical-align: bottom;/*画像の下にできる余白を削除*/}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  vertical-align: bottom;
+}
 
-/*　横幅900px以下の段組み設定　*/
 @media only screen and (max-width: 900px) {
-  .gallery{
-  columns:1;
-  } 
+  .gallery {
+    columns: 1;
+  }
 }
 
-@media only screen and (max-width: 768px) {
-  .gallery{
-  columns: 1;
-  } 
+/* =========================================
+   ギャラリー画像の出現アニメーション
+========================================= */
+.flipLeft {
+  animation: flipLeft 0.5s forwards;
+  perspective-origin: left center;
+  opacity: 0;
 }
 
-/*画像を出現させるアニメーションCSS*/
-
-#.flipLeft{
-#animation-name: flipLeft;
-animation-duration:0.5s;
-animation-fill-mode:forwards;
-perspective-origin: left center;
-opacity: 0;
-}
-
-#keyframes flipLeft{
-  #from {
-   #transform: perspective(600px) translate3d(0, 0, 0) rotateY(30deg);
-  #opacity: 0;
+@keyframes flipLeft {
+  from {
+    transform: perspective(600px) translate3d(0, 0, 0) rotateY(30deg);
+    opacity: 0;
   }
 
-  #to {
-  #transform: perspective(600px) translate3d(0, 0, 0) rotateY(0deg);
-  #opacity: 1;
+  to {
+    transform: perspective(600px) translate3d(0, 0, 0) rotateY(0deg);
+    opacity: 1;
   }
-#}
-
-/*========= ナビゲーションのためのCSS ===============*/
-
-/*アクティブになったエリア*/
-.g-nav.panelactive{
-    /*position:fixed;にし、z-indexの数値を大きくして前面へ*/
-    position:fixed;
-    z-index: 999;
-	top: 0;
-	width:100%;
-    height: 100vh;
-    display: flex;
-    flex-wrap: wrap;/*スマホ表示折り返し用なのでPCのみなら不要*/
-    margin:0 0 50px 0;
-    list-style: none;
 }
 
-/*丸の拡大*/
-.circle-bg{
-    position: fixed;
-	z-index:3;
-    /*丸の形*/
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: palegoldenrod;
-    /*丸のスタート位置と形状*/
-	transform: scale(0);/*scaleをはじめは0に*/
-    left:-50px;
-    top:calc(50% - 50px);/*50%から円の半径を引いた値*/
-    transition: all .6s;/*0.6秒かけてアニメーション*/
+/* =========================================
+   ナビゲーション
+========================================= */
+.g-nav.panelactive {
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  height: 100vh;
+  margin: 0 0 50px;
+  list-style: none;
 }
 
-.circle-bg.circleactive{
-	transform: scale(50);/*クラスが付与されたらscaleを拡大*/
+/* ナビゲーション背景の円 */
+.circle-bg {
+  position: fixed;
+  z-index: 3;
+  top: calc(50% - 50px);
+  left: -50px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: palegoldenrod;
+  transform: scale(0);
+  transition: transform 0.6s;
 }
 
-/*ナビゲーションの縦スクロール*/
-.g-nav-list{
-    display: none;/*はじめは表示なし*/
-    /*ナビの数が増えた場合縦スクロール*/
-    position: fixed;
-    z-index: 999; 
-    width: 100%;
-    height: 100vh;
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
+.circle-bg.circleactive {
+  transform: scale(50);
 }
 
-.g-nav.panelactive .g-nav-list{
-     display: block; /*クラスが付与されたら出現*/
+/* ナビゲーションのスクロール領域 */
+.g-nav-list {
+  position: fixed;
+  z-index: 999;
+  display: none;
+  width: 100%;
+  height: 100vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-/*ナビゲーション*/
+.g-nav.panelactive .g-nav-list {
+  display: block;
+}
+
+/* ナビゲーション本体 */
 .g-nav ul {
-	opacity: 0;/*はじめは透過0*/
-    /*ナビゲーション天地中央揃え※レイアウトによって調整してください。不必要なら削除*/
-    position: absolute;
-    z-index: 999;
-    top:50%;
-    left:50%;
-    transform: translate(-50%,-50%);
+  position: absolute;
+  z-index: 999;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%);
 }
 
-/*背景が出現後にナビゲーションを表示*/
 .g-nav.panelactive ul {
-    opacity:1;
+  opacity: 1;
 }
 
-/*リストのレイアウト設定*/
-.g-nav li{ 
-	list-style: none;
+.g-nav li {
+  list-style: none;
 }
 
-.g-nav li a{
-	color: darkorange; 
-	text-decoration: none;
-	padding:10px;
-	display: block;
-	letter-spacing: 0.1em;
-	font-weight: bold; 
+.g-nav li a {
+  display: block;
+  padding: 10px;
+  color: darkorange;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-decoration: none;
 }
 
-/*========= ボタンのためのCSS ===============*/
-.openbtn{
-	position:fixed;
-	top:10px;
-	left: 10px;
-	z-index: 9999;/*ボタンを最前面に*/
-	cursor: pointer;
-    width: 50px;
-    height:50px;
+/* =========================================
+   ハンバーガーボタン
+========================================= */
+.openbtn {
+  position: fixed;
+  z-index: 9999;
+  top: 10px;
+  left: 10px;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
 }
-	
-/*×に変化*/	
-.openbtn span{
-    display: inline-block;
-    transition: all .4s;
-    position: absolute;
-    left: 14px;
-    height: 3px;
-    border-radius: 2px;
-	background-color: darkorange;
-  	width: 45%;
-  }
+
+.openbtn span {
+  position: absolute;
+  left: 14px;
+  display: inline-block;
+  width: 45%;
+  height: 3px;
+  border-radius: 2px;
+  background-color: darkorange;
+  transition: all 0.4s;
+}
 
 .openbtn span:nth-of-type(1) {
-	top:15px;	
+  top: 15px;
 }
 
 .openbtn span:nth-of-type(2) {
-	top:23px;
+  top: 23px;
 }
 
 .openbtn span:nth-of-type(3) {
-	top:31px;
+  top: 31px;
 }
 
 .openbtn.active span:nth-of-type(1) {
-    top: 18px;
-    left: 18px;
-    transform: translateY(6px) rotate(-45deg);
-    width: 30%;
+  top: 18px;
+  left: 18px;
+  width: 30%;
+  transform: translateY(6px) rotate(-45deg);
 }
 
 .openbtn.active span:nth-of-type(2) {
-	opacity: 0;
+  opacity: 0;
 }
 
-.openbtn.active span:nth-of-type(3){
-    top: 30px;
-    left: 18px;
-    transform: translateY(-6px) rotate(45deg);
-    width: 30%;
+.openbtn.active span:nth-of-type(3) {
+  top: 30px;
+  left: 18px;
+  width: 30%;
+  transform: translateY(-6px) rotate(45deg);
 }
 
-/*========= ボックスのためのCSS ===============*/
+/* =========================================
+   囲みボックス
+========================================= */
 .box27 {
-    position: relative;
-    margin: 15px 0;
-    padding: 0.5em 1em;
-    border: solid 3px darkorange;
-    background: lightgoldenrodyellow;
-    border-radius: 10px;
-	
+  position: relative;
+  margin: 15px 0;
+  padding: 0.5em 1em;
+  border: 3px solid darkorange;
+  border-radius: 10px;
+  background: lightgoldenrodyellow;
 }
-.box27 .box-title {
-    position: absolute;
-    display: inline-block;
-    top: -27px;
-    left: -3px;
-    padding: 0 9px;
-    height: 25px;
-    line-height: 25px;
-    font-size: 17px;
-    background: darkorange;
-    color: #ffffff;
-    
-    font-weight: bold;
-    border-radius: 5px 5px 0 0;
-}
-.box27 p {
-    margin: 0; 
-    padding: 0;
-}
-.box27 h2{
-	font-size: 20px;
-	font-color: darkorange;
-	}
-	
 
-.box27 img{
-	width: 20%
-	} 
+.box27 .box-title {
+  position: absolute;
+  top: -27px;
+  left: -3px;
+  display: inline-block;
+  height: 25px;
+  padding: 0 9px;
+  border-radius: 5px 5px 0 0;
+  background: darkorange;
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 25px;
+}
+
+.box27 p {
+  margin: 0;
+  padding: 0;
+}
+
+.box27 h2 {
+  color: darkorange;
+  font-size: 20px;
+}
+
+.box27 img {
+  width: 20%;
+}
 
 @media only screen and (max-width: 900px) {
-  .box27 img{
-  width: 90%
-  } 
+  .box27 img {
+    width: 90%;
+  }
 }
 
-/*========= フッターのためのCSS ===============*/
+/* =========================================
+   フッター
+========================================= */
 hr {
   height: 1px;
   border: 0;
-  border-top: 1px solid;
-  color: palegoldenrod;
+  border-top: 1px solid palegoldenrod;
 }
-
 
 .footer {
   padding: 2rem;
   font-size: 15px;
 }
 
-/*========= スクロールトップのためのCSS ===============*/
+/* =========================================
+   ページトップへ戻るリンク
+========================================= */
 .scroll-top a {
-  text-decoration: none;
   color: palegoldenrod;
+  text-decoration: none;
 }
-
